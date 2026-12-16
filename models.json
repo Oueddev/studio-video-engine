@@ -1,0 +1,226 @@
+{
+  "version": "2026-12-16",
+  "note": "Registre des moteurs utilisables commercialement. command = modele de commande a valider a l'installation (drapeaux variables selon la version du depot).",
+  "engines": [
+    {
+      "id": "wan22",
+      "nom": "Wan 2.2",
+      "tache": [
+        "texte_vers_video"
+      ],
+      "depot": "Wan-Video/Wan2.2",
+      "licence": "Apache 2.0",
+      "vente": true,
+      "vram_min_go": 8,
+      "audio_natif": false,
+      "qualite": "tres bonne",
+      "statut": "pret",
+      "commande": "python generate.py --task ti2v-5B --size 1280*704 --ckpt_dir ./Wan2.2-TI2V-5B --prompt \"{prompt}\" --save_file {sortie}"
+    },
+    {
+      "id": "ltx25",
+      "nom": "LTX-2.5",
+      "tache": [
+        "texte_vers_video",
+        "video_audio"
+      ],
+      "depot": "Lightricks/LTX-Video",
+      "licence": "LTX-2.x Community (gratuit < 10 M$ de revenus)",
+      "vente": true,
+      "vram_min_go": 24,
+      "audio_natif": true,
+      "qualite": "excellente",
+      "statut": "machine_24go",
+      "commande": "python inference.py --prompt \"{prompt}\" --height 1080 --width 1920 --num_frames {frames} --output_path {sortie}"
+    },
+    {
+      "id": "hunyuan15",
+      "nom": "HunyuanVideo 1.5",
+      "tache": [
+        "texte_vers_video",
+        "image_vers_video"
+      ],
+      "depot": "Tencent-Hunyuan/HunyuanVideo-1.5",
+      "licence": "Tencent Community (hors UE, R-U, Coree)",
+      "vente": true,
+      "vram_min_go": 14,
+      "audio_natif": false,
+      "qualite": "excellente",
+      "statut": "pret",
+      "commande": "python sample_video.py --prompt \"{prompt}\" --resolution 720p --video-length {frames} --save_path {sortie}"
+    },
+    {
+      "id": "kandinsky5_lite",
+      "nom": "Kandinsky 5 Lite",
+      "tache": [
+        "texte_vers_video"
+      ],
+      "depot": "ai-forever/Kandinsky-5",
+      "licence": "MIT",
+      "vente": true,
+      "vram_min_go": 12,
+      "audio_natif": false,
+      "qualite": "bonne",
+      "statut": "pret",
+      "commande": "python -m kandinsky5.generate --prompt \"{prompt}\" --frames {frames} --out {sortie}"
+    },
+    {
+      "id": "longcat_avatar",
+      "nom": "LongCat-Video-Avatar 1.6",
+      "tache": [
+        "avatar_parlant"
+      ],
+      "depot": "meituan-longcat/LongCat-Video",
+      "licence": "MIT",
+      "vente": true,
+      "vram_min_go": 24,
+      "audio_natif": true,
+      "qualite": "excellente",
+      "statut": "machine_24go",
+      "commande": "python run_avatar.py --image {image} --audio {audio} --prompt \"{prompt}\" --out {sortie}"
+    },
+    {
+      "id": "infinitetalk",
+      "nom": "InfiniteTalk",
+      "tache": [
+        "avatar_parlant_long"
+      ],
+      "depot": "MeiGen-AI/InfiniteTalk",
+      "licence": "Apache 2.0",
+      "vente": true,
+      "vram_min_go": 20,
+      "audio_natif": true,
+      "qualite": "tres bonne",
+      "statut": "machine_20go",
+      "commande": "python infer.py --image {image} --audio {audio} --out {sortie}"
+    },
+    {
+      "id": "musetalk",
+      "nom": "MuseTalk",
+      "tache": [
+        "synchronisation_bouche"
+      ],
+      "depot": "TMElyralab/MuseTalk",
+      "licence": "MIT",
+      "vente": true,
+      "vram_min_go": 8,
+      "audio_natif": true,
+      "qualite": "bonne (rapide)",
+      "statut": "pret",
+      "commande": "python -m scripts.inference --video_path {video} --audio_path {audio} --output_path {sortie}"
+    },
+    {
+      "id": "latentsync",
+      "nom": "LatentSync 1.6",
+      "tache": [
+        "synchronisation_bouche"
+      ],
+      "depot": "bytedance/LatentSync",
+      "licence": "Apache 2.0 (poids OpenRAIL++)",
+      "vente": true,
+      "vram_min_go": 18,
+      "audio_natif": true,
+      "qualite": "tres nette",
+      "statut": "machine_18go",
+      "commande": "python -m scripts.inference --unet_config_path configs/unet/stage2.yaml --video_path {video} --audio_path {audio} --video_out_path {sortie}"
+    },
+    {
+      "id": "sadtalker",
+      "nom": "SadTalker",
+      "tache": [
+        "photo_qui_parle"
+      ],
+      "depot": "OpenTalker/SadTalker",
+      "licence": "Apache 2.0",
+      "vente": true,
+      "vram_min_go": 9,
+      "audio_natif": true,
+      "qualite": "moyenne",
+      "statut": "pret",
+      "commande": "python inference.py --driven_audio {audio} --source_image {image} --result_dir {dossier}"
+    },
+    {
+      "id": "qwen3tts",
+      "nom": "Qwen3-TTS",
+      "tache": [
+        "voix"
+      ],
+      "depot": "QwenLM/Qwen3-TTS",
+      "licence": "Apache 2.0",
+      "vente": true,
+      "vram_min_go": 6,
+      "langues": "10 dont francais",
+      "qualite": "tres bonne",
+      "statut": "pret",
+      "commande": "python tts.py --text \"{texte}\" --lang fr --voice {voix} --out {sortie}"
+    },
+    {
+      "id": "chatterbox",
+      "nom": "Chatterbox multilingue",
+      "tache": [
+        "voix",
+        "clonage_voix"
+      ],
+      "depot": "resemble-ai/chatterbox",
+      "licence": "MIT",
+      "vente": true,
+      "vram_min_go": 6,
+      "langues": "23 dont francais",
+      "qualite": "bonne",
+      "statut": "pret",
+      "commande": "python tts.py --text \"{texte}\" --language fr --out {sortie}"
+    },
+    {
+      "id": "piper",
+      "nom": "Piper",
+      "tache": [
+        "voix_rapide"
+      ],
+      "depot": "rhasspy/piper",
+      "licence": "MIT (voix : verifier chacune)",
+      "vente": true,
+      "vram_min_go": 0,
+      "langues": "francais",
+      "qualite": "correcte",
+      "statut": "pret",
+      "commande": "piper --model fr_FR-siwis-medium.onnx --output_file {sortie}"
+    },
+    {
+      "id": "realesrgan",
+      "nom": "Real-ESRGAN",
+      "tache": [
+        "suréchantillonnage"
+      ],
+      "depot": "xinntao/Real-ESRGAN",
+      "licence": "BSD-3",
+      "vente": true,
+      "vram_min_go": 4,
+      "qualite": "utilitaire",
+      "statut": "pret",
+      "commande": "python inference_realesrgan_video.py -i {video} -o {sortie} -s 2"
+    }
+  ],
+  "chaines": {
+    "personne_qui_parle": [
+      "qwen3tts",
+      "longcat_avatar",
+      "realesrgan"
+    ],
+    "personne_qui_parle_petit_gpu": [
+      "qwen3tts",
+      "musetalk",
+      "realesrgan"
+    ],
+    "photo_qui_parle": [
+      "qwen3tts",
+      "sadtalker"
+    ],
+    "clip_muet": [
+      "wan22",
+      "realesrgan"
+    ],
+    "clip_avec_son": [
+      "ltx25"
+    ]
+  }
+}
